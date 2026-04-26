@@ -1,0 +1,88 @@
+{
+  "database": {
+    "type": "snowflake",
+    "account": "xy12345.us-east-1",
+    "user": "SNOWFLAKE_USER",
+    "password": "SNOWFLAKE_PASSWORD",
+    "warehouse": "COMPUTE_WH",
+    "database": "SOURCE_DB",
+    "schema": "PUBLIC",
+    "role": "SYSADMIN"
+  },
+  "output_db": "SYNTHETIC_DB",
+  "output_schema": "PUBLIC",
+  "output_warehouse": "COMPUTE_WH",
+  "output_role": "SYSADMIN",
+  "operating_mode": "balanced",
+  "schema_config": {
+    "tables": {
+      "CUSTOMERS": {
+        "primary_keys": ["CUSTOMER_ID"],
+        "foreign_keys": {}
+      },
+      "PRODUCTS": {
+        "primary_keys": ["PRODUCT_ID"],
+        "foreign_keys": {}
+      },
+      "ORDERS": {
+        "primary_keys": ["ORDER_ID"],
+        "foreign_keys": {
+          "CUSTOMER_ID": {
+            "references_table": "CUSTOMERS",
+            "references_column": "CUSTOMER_ID"
+          }
+        }
+      },
+      "ORDER_ITEMS": {
+        "primary_keys": ["ORDER_ITEM_ID"],
+        "foreign_keys": {
+          "ORDER_ID": {
+            "references_table": "ORDERS",
+            "references_column": "ORDER_ID"
+          },
+          "PRODUCT_ID": {
+            "references_table": "PRODUCTS",
+            "references_column": "PRODUCT_ID"
+          }
+        }
+      }
+    }
+  },
+  "tables_config": {
+    "CUSTOMERS": {
+      "CUSTOMER_ID": "PK",
+      "FIRST_NAME": "Faker",
+      "LAST_NAME": "Faker",
+      "EMAIL": "Faker",
+      "SEGMENT": "Correlative",
+      "CREATED_AT": "Correlative"
+    },
+    "PRODUCTS": {
+      "PRODUCT_ID": "PK",
+      "SKU": "Correlative",
+      "CATEGORY": "Correlative",
+      "PRICE": "Correlative"
+    },
+    "ORDERS": {
+      "ORDER_ID": "PK",
+      "CUSTOMER_ID": "FK",
+      "ORDER_STATUS": "Correlative",
+      "ORDER_TOTAL": "Correlative",
+      "ORDER_TS": "Correlative"
+    },
+    "ORDER_ITEMS": {
+      "ORDER_ITEM_ID": "PK",
+      "ORDER_ID": "FK",
+      "PRODUCT_ID": "FK",
+      "QUANTITY": "Correlative",
+      "UNIT_PRICE": "Correlative"
+    }
+  },
+  "faker_config": {
+    "CUSTOMERS": {
+      "FIRST_NAME": "first_name",
+      "LAST_NAME": "last_name",
+      "EMAIL": "email"
+    }
+  }
+}
